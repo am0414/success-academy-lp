@@ -703,6 +703,29 @@
 }
 @media (max-width:360px){.lpx-cta .lpx-tx b{font-size:.9rem;}}
 </style>
+<style id="lpx-opt-style">
+/* ヒートマップ対応（2026-11-30）：スマホの最初の画面に特典とボタンを入れる */
+.campaign-banner,.hero .campaign-card,.hero-visual{cursor:pointer;}
+.hero-eyebrow{word-break:auto-phrase;}
+@media (max-width:768px){
+  .campaign-banner{padding-top:6px;padding-bottom:6px;}
+  .campaign-banner .banner-main{display:none;}
+  .campaign-banner .banner-sub{font-size:.78rem;margin:0;}
+  .hero{padding-top:calc(var(--banner-h,40px) + var(--header-h,54px) + 8px);}
+
+  .hero-visual{order:2;margin-top:6px;}
+  .hero-visual img{max-height:190px;}
+  .hero-eyebrow{margin-bottom:6px;font-size:.72rem;}
+  .hero h1{margin-bottom:6px;}
+  .hero-sub{display:none;}
+  .hero .campaign-card{margin-top:10px;padding-top:14px;padding-bottom:14px;}
+  .hero .cohort-strip{margin-bottom:8px;}
+  .hero .price-flash{margin-bottom:8px;}
+  .hero .campaign-card-title{font-size:.9rem;line-height:1.6;}
+  .hero .campaign-card-title span{font-size:.78rem!important;}
+  .hero .cta-block{margin-top:4px;}
+}
+</style>
 </head>
 <body>
     <!-- SVG Icon Definitions -->
@@ -1221,6 +1244,25 @@
                     <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">日本語があまり話せなくても大丈夫ですか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
                     <div class="faq-answer">大丈夫です。日本語レベルに合わせてクラスを選べるので、海外育ちのお子様でも「できた！」を積み重ねながら少しずつ自信をつけていけます。</div>
                 </details>
+                
+                
+                <details class="faq-item">
+                    <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">親のサポートは必要ですか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+                    <div class="faq-answer">基本的にお子様一人で受講できます。最初の接続設定など、低年齢のお子様は少しだけサポートいただく場合がありますが、授業は講師が丁寧に進めるのでご安心ください。</div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">無料体験はいつできますか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+                    <div class="faq-answer">国語プランは、いつでもお申し込みいただけます。お申し込みの当日から7日間の無料体験が始まります。<br>算数・国語算数プランは、各クールの開始（1月・4月・7月・10月）からのご受講で、次回は1月4日（月）開講です。<br>開講曜日の関係で、国語プランは2回、算数プランは3回、国語・算数プランは5回のレッスンが体験の対象となります。</div>
+                </details>
+                
+                <details class="faq-item">
+                    <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">「1月まるごと無料」とは何ですか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+                    <div class="faq-answer">12月の無料説明会に参加された方が対象の特典です。1月4日（月）から始まる新しいクールに、2教科（国語・算数）コースでお申し込みいただくと、最初の1週間は無料体験、そのあとも続ける場合は<strong>1月の授業料がまるごと無料</strong>になります。お申し込みの締め切りや詳しい条件は、説明会でご案内します。説明会の日程は、LINEにご登録いただくとすぐにお届けします。</div>
+                </details>
+                <details class="faq-item">
+                    <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">以前より料金が変わりましたか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+                    <div class="faq-answer">はい。2026年10月クールより、<strong>国語・算数を教科別に選べる3プラン</strong>になりました。<br>これまでは全教科まとめての一律料金でしたが、「国語だけ」「算数だけ」というご要望にお応えし、目的に合わせて無駄なくお選びいただけるようにしました。<br>なお、すでにご受講中の方の料金は変更ありません。</div>
+                </details>
                 <details class="faq-item">
                     <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">海外の時差に合いますか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
                     <div class="faq-answer">4つのタイムゾーンに対応しています。アメリカ・ヨーロッパ・アジア・オセアニアなど、世界35カ国のご家庭が、それぞれの生活リズムに合わせて受講しています。詳しい時間割は、LINEのメニューからご確認いただけます。</div>
@@ -1230,30 +1272,15 @@
                     <div class="faq-answer">宿題はありません。25分の授業内で完結するので、終わったらすぐ遊べます。現地校との両立も無理なくできます。</div>
                 </details>
                 <details class="faq-item">
-                    <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">親のサポートは必要ですか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-                    <div class="faq-answer">基本的にお子様一人で受講できます。最初の接続設定など、低年齢のお子様は少しだけサポートいただく場合がありますが、授業は講師が丁寧に進めるのでご安心ください。</div>
-                </details>
-                <details class="faq-item">
-                    <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">無料体験はいつできますか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-                    <div class="faq-answer">国語プランは、いつでもお申し込みいただけます。お申し込みの当日から7日間の無料体験が始まります。<br>算数・国語算数プランは、各クールの開始（1月・4月・7月・10月）からのご受講で、次回は1月4日（月）開講です。<br>開講曜日の関係で、国語プランは2回、算数プランは3回、国語・算数プランは5回のレッスンが体験の対象となります。</div>
-                </details>
-                <details class="faq-item">
                     <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">クールの途中からでも始められますか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
                     <div class="faq-answer">国語プランは、いつからでも始められます。お子様の今のレベルに合うクラスを選んで参加できるので、途中からでも無理なく始められます。算数は内容が順に積み上がっていくため、クールの開始からのご受講をおすすめしています。</div>
-                </details>
-                <details class="faq-item">
-                    <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">「1月まるごと無料」とは何ですか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-                    <div class="faq-answer">12月の無料説明会に参加された方が対象の特典です。1月4日（月）から始まる新しいクールに、2教科（国語・算数）コースでお申し込みいただくと、最初の1週間は無料体験、そのあとも続ける場合は<strong>1月の授業料がまるごと無料</strong>になります。お申し込みの締め切りや詳しい条件は、説明会でご案内します。説明会の日程は、LINEにご登録いただくとすぐにお届けします。</div>
                 </details>
                 <details class="faq-item">
                     <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">入会費はかかりますか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
                     <div class="faq-answer">初回のみ<strong>入会費$50</strong>をいただいています。月額以外の教材費・施設費などはかかりません。ご兄弟の割引については、LINEで個別にご案内します。</div>
                 </details>
                 
-                <details class="faq-item">
-                    <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">以前より料金が変わりましたか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-                    <div class="faq-answer">はい。2026年10月クールより、<strong>国語・算数を教科別に選べる3プラン</strong>になりました。<br>これまでは全教科まとめての一律料金でしたが、「国語だけ」「算数だけ」というご要望にお応えし、目的に合わせて無駄なくお選びいただけるようにしました。<br>なお、すでにご受講中の方の料金は変更ありません。</div>
-                </details>
+                
                 <details class="faq-item">
                     <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">途中でやめられますか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
                     <div class="faq-answer">はい、いつでも解約できます。長期の縛りはありませんので、まずは気軽に始めていただけます。</div>
@@ -1403,6 +1430,16 @@
       });
     }catch(e){c.forEach(function(el){var b=el.closest('.lpx-count'); if(b) b.style.display='none';});}
   }
+})();
+</script>
+<script id="lpx-opt-script">
+/* 帯・特典カード・写真を押したら、最初の LINE ボタンと同じ動きにする */
+(function(){
+  var btn=document.querySelector('.hero .btn-cta.lpx-cta')||document.querySelector('.btn-cta.lpx-cta');
+  if(!btn) return;
+  document.querySelectorAll('.campaign-banner,.hero .campaign-card,.hero-visual').forEach(function(el){
+    el.addEventListener('click',function(e){ if(e.target.closest('a,button')) return; btn.click(); });
+  });
 })();
 </script>
 </body>
