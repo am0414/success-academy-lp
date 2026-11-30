@@ -560,6 +560,91 @@
 .lp-card h3{font-size:1rem;margin:0 0 10px;color:var(--ink);line-height:1.6;}
 .lp-card p{margin:0;font-size:.95rem;line-height:1.9;color:var(--inksoft);}
 </style>
+
+<style id="lpx-style">
+/* ===== 2026-12 ブラッシュアップ（図とアニメーション） ===== */
+.lpx-up{opacity:0;transform:translateY(18px);}
+.lpx-play .lpx-up,.lpx-play.lpx-up{animation:lpxUp .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0)*.12s);}
+@keyframes lpxUp{to{opacity:1;transform:none;}}
+@keyframes lpxPop{0%{opacity:0;transform:scale(.4);}70%{opacity:1;transform:scale(1.12);}100%{opacity:1;transform:scale(1);}}
+@keyframes lpxGrowX{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+@keyframes lpxGrowY{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+@keyframes lpxPulse{0%,100%{box-shadow:0 0 0 0 rgba(250,194,43,.55);}50%{box-shadow:0 0 0 12px rgba(250,194,43,0);}}
+@keyframes lpxFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+
+/* 日本語を言葉の切れ目で折り返す */
+.lpx-flow h2,.lpx-flow h3,.lpx-flow p,.pain-list.lpx-chat li,.problem-answer p,.lpx-cal p,.campaign-card-title,.cta-reassure{word-break:auto-phrase;}
+
+/* 1月4日までの流れ */
+.lpx-flow{padding:84px 24px;background:linear-gradient(180deg,#fff 0%,var(--paper) 100%);}
+.lpx-count{display:flex;justify-content:center;margin:-18px 0 40px;}
+.lpx-count-in{display:inline-flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 22px;box-shadow:var(--shadow-soft);font-weight:700;color:var(--inksoft);font-size:.95rem;}
+.lpx-count-in b{display:inline-flex;align-items:baseline;gap:2px;background:var(--ink);color:#fff;border-radius:999px;padding:4px 16px;font-family:'Outfit',sans-serif;font-size:1.5rem;line-height:1.2;}
+.lpx-count-in b small{font-family:'Zen Kaku Gothic New',sans-serif;font-size:.8rem;margin-left:2px;}
+.lpx-road{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;max-width:1040px;margin:0 auto;}
+.lpx-road::before{content:"";position:absolute;left:10%;right:10%;top:38px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--green-500),var(--coral),var(--yellow));transform-origin:left;transform:scaleX(0);}
+.lpx-play .lpx-road::before{animation:lpxGrowX 1.6s cubic-bezier(.4,.1,.3,1) .3s forwards;}
+.lpx-st{position:relative;text-align:center;}
+.lpx-st-dot{position:relative;z-index:1;width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:#fff;border:3px solid var(--c);color:var(--c);display:grid;place-items:center;box-shadow:var(--shadow-md);opacity:0;}
+.lpx-st-dot svg{width:30px;height:30px;}
+.lpx-st-dot em{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-family:'Outfit',sans-serif;font-weight:700;font-size:.85rem;display:grid;place-items:center;}
+.lpx-play .lpx-st-dot{animation:lpxPop .55s cubic-bezier(.2,1.5,.4,1) forwards;animation-delay:calc(.4s + var(--i)*.32s);}
+.lpx-st h3{font-size:1.02rem;font-weight:900;line-height:1.5;color:var(--ink);opacity:0;}
+.lpx-st p{margin-top:4px;font-size:.86rem;line-height:1.7;color:var(--inksoft);opacity:0;}
+.lpx-play .lpx-st h3,.lpx-play .lpx-st p{animation:lpxUp .5s ease forwards;animation-delay:calc(.55s + var(--i)*.32s);}
+.lpx-st.goal .lpx-st-dot{background:var(--yellow);border-color:var(--yellow);color:var(--ink);}
+.lpx-play .lpx-st.goal .lpx-st-dot{animation:lpxPop .55s cubic-bezier(.2,1.5,.4,1) forwards,lpxPulse 2s ease-in-out 2.4s infinite;animation-delay:calc(.4s + var(--i)*.32s),2.4s;}
+.lpx-st.goal h3{background:var(--yellowsoft);border-radius:8px;display:inline-block;padding:0 8px;}
+.lpx-note{max-width:760px;margin:36px auto 0;text-align:center;font-size:.86rem;color:var(--inksoft);line-height:1.9;}
+.lpx-flow .cta-block{margin-top:28px;}
+
+/* お悩み：会話のかたち */
+.pain-list.lpx-chat{margin:0 0 22px;}
+.pain-list.lpx-chat li{position:relative;display:block;width:fit-content;max-width:calc(100% - 52px);margin:0 0 14px 52px;padding:13px 18px;border:0;border-radius:18px 18px 18px 4px;background:var(--cream);box-shadow:none;font-weight:700;line-height:1.6;opacity:0;transform:translateY(10px) scale(.96);transform-origin:left bottom;}
+.pain-list.lpx-chat li:hover{transform:none;}
+.pain-list.lpx-chat li::before{content:"";position:absolute;left:-50px;bottom:0;width:38px;height:38px;border-radius:50%;background:var(--cream2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%236B7A90' stroke-width='2'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E") center/20px no-repeat;}
+.lpx-play .pain-list.lpx-chat li{animation:lpxChat .45s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(.2s + var(--i)*.35s);}
+@keyframes lpxChat{to{opacity:1;transform:none;}}
+.problem-answer.lpx-ans{position:relative;margin-left:auto;margin-right:52px;max-width:calc(100% - 52px);text-align:left;border-radius:22px 22px 4px 22px;opacity:0;transform:translateY(12px) scale(.95);transform-origin:right bottom;}
+.problem-answer.lpx-ans::after{content:"SA";position:absolute;right:-50px;bottom:0;width:38px;height:38px;border-radius:50%;background:var(--coral);color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:.8rem;display:grid;place-items:center;}
+.lpx-play .problem-answer.lpx-ans{animation:lpxChat .5s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(.35s + var(--n)*.35s);}
+
+/* 比較：月4日と月20日のカレンダー */
+.lpx-cal2{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px;margin:0 auto 40px;}
+.lpx-cal{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:20px 20px 18px;box-shadow:var(--shadow-soft);}
+.lpx-cal.sa{border:2px solid var(--coral);box-shadow:0 18px 40px rgba(74,127,224,.18);}
+.lpx-cal-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px;}
+.lpx-cal-h span{font-weight:900;font-size:1rem;color:var(--ink);}
+.lpx-cal-h b{font-family:'Outfit',sans-serif;font-size:2.2rem;line-height:1;color:var(--muted);}
+.lpx-cal.sa .lpx-cal-h b{color:var(--coral);}
+.lpx-cal-h b small{font-family:'Zen Kaku Gothic New',sans-serif;font-size:.85rem;margin-left:2px;}
+.lpx-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.lpx-grid i{aspect-ratio:1;border-radius:7px;background:var(--line2);display:grid;place-items:center;font-style:normal;font-size:.62rem;font-weight:700;color:var(--muted);}
+.lpx-grid i.on{position:relative;}
+.lpx-grid i.on::after{content:"";position:absolute;inset:0;border-radius:7px;background:var(--muted);transform:scale(0);}
+.lpx-cal.sa .lpx-grid i.on::after{background:var(--coral);}
+.lpx-play .lpx-grid i.on::after{animation:lpxPop .35s ease forwards;animation-delay:calc(.3s + var(--k)*.07s);}
+.lpx-cal p{margin-top:10px;font-size:.82rem;color:var(--inksoft);text-align:center;}
+.lpx-cal.sa p{color:var(--coral-d);font-weight:700;}
+
+@media (max-width:860px){
+  .lpx-flow{padding:64px 20px;}
+  .lpx-road{grid-template-columns:1fr;gap:16px;max-width:460px;}
+  .lpx-road::before{left:37px;right:auto;top:20px;bottom:20px;width:4px;height:auto;background:linear-gradient(180deg,var(--green-500),var(--coral),var(--yellow));transform-origin:top;transform:scaleY(0);}
+  .lpx-play .lpx-road::before{animation-name:lpxGrowY;}
+  .lpx-st{display:grid;grid-template-columns:76px 1fr;gap:0 16px;text-align:left;align-items:center;}
+  .lpx-st-dot{grid-row:span 2;margin:0;width:64px;height:64px;justify-self:center;}
+  .lpx-st h3{align-self:end;}
+  .lpx-st p{align-self:start;margin-top:0;}
+  .lpx-cal2{grid-template-columns:1fr;gap:14px;}
+  .lpx-count-in{font-size:.85rem;padding-left:16px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .lpx-up,.lpx-st-dot,.lpx-st h3,.lpx-st p,.pain-list.lpx-chat li,.problem-answer.lpx-ans{opacity:1!important;transform:none!important;animation:none!important;}
+  .lpx-road::before{transform:none!important;animation:none!important;}
+  .lpx-grid i.on::after{transform:none!important;animation:none!important;}
+}
+</style>
 </head>
 <body>
     <!-- SVG Icon Definitions -->
@@ -608,8 +693,8 @@
 
     <div class="campaign-banner">
         <div class="banner-inner">
-            <span class="banner-main"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"/></svg>国語コースはいつでも受付中</span>
-            <span class="banner-sub">LINE登録で入会費$50（約7,500円相当）が無料・11月30日まで</span>
+            <span class="banner-main"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"/></svg>1月4日（月）新しいクールが始まります</span>
+            <span class="banner-sub">12月の説明会に参加された方は、1月の授業がまるごと無料</span>
         </div>
     </div>
 
@@ -631,21 +716,21 @@
                     <p class="hero-sub">講師は全員、日本語を母語とする先生です。<br>先生の話す日本語を毎日聞き、声に出して読むことで、自然な言い回しや発音が身につきます。<br>1回25分。今の力に合うクラスで学ぶ、オンラインの日本語スクールです。</p>
                     <div class="campaign-card">
                         <div class="cohort-strip">
-                            <div class="cs-cal"><span class="cs-m">NOV</span><span class="cs-d">30</span></div>
-                            <div class="cs-text"><span class="cs-lead">入会費無料キャンペーン</span><span class="cs-main"><em>11月30日（月）</em>まで</span></div>
+                            <div class="cs-cal"><span class="cs-m">JAN</span><span class="cs-d">4</span></div>
+                            <div class="cs-text"><span class="cs-lead">新しいクールが始まります</span><span class="cs-main"><em>1月4日（月）</em>開講</span></div>
                             <span class="cs-badge">受付中</span>
                         </div>
                         <div class="price-flash">
-                            <span class="pf-old">入会費 $50</span>
+                            <span class="pf-old">1月の授業料 $200</span>
                             <span class="pf-arrow">→</span>
                             <span class="pf-new">無料</span>
-                            <span class="pf-tag">LINE登録特典（約7,500円相当）</span>
+                            <span class="pf-tag">説明会参加者限定</span>
                         </div>
-                        <div class="campaign-card-title">国語 受け放題 月額 $120<span style="font-size:0.8em;font-weight:600;">（約18,000円）</span>。<strong>お申し込みの当日から</strong>7日間の無料体験。<br><span style="color:var(--inksoft);font-weight:600;font-size:0.9em;">算数・国語算数プランは、1月クール（1月4日開講）からのご受講です。</span></div>
+                        <div class="campaign-card-title">12月の無料説明会に参加された方は、<strong>1月の授業がまるごと無料</strong><span style="font-size:0.8em;font-weight:600;">（約30,000円相当）</span>。<br><span style="color:var(--inksoft);font-weight:600;font-size:0.9em;">2教科（国語・算数）コースのお申し込みが対象です。詳しい条件は説明会でご案内します。</span></div>
                     </div>
                     <div class="cta-block">
-                        <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="btn-cta pulse-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-doc"/></svg>LINEで時間割と料金を見る</a>
-                        <p class="cta-reassure">料金表・時間割・無料説明会の日程をLINEでお送りします<span class="cr-line">入会費が無料になる専用コードもLINEでお届け（11/30まで）</span></p>
+                        <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="btn-cta pulse-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-message"/></svg>無料説明会の日程を受け取る</a>
+                        <p class="cta-reassure">無料説明会の日程・時間割・料金表をLINEでお送りします<span class="cr-line">LINE登録の方には、入会費$50が無料になるコードもお届けします</span></p>
                     </div>
                 </div>
                 <div class="hero-visual">
@@ -659,9 +744,9 @@
     <!-- ===== 実績・信頼 ===== -->
     <section class="proof-section">
         <div class="container">
-            <div class="section-label"><span class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-globe"/></svg>実績</span><h2>世界34カ国のご家庭に<br>選ばれています</h2></div>
+            <div class="section-label"><span class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-globe"/></svg>実績</span><h2>世界35カ国のご家庭に<br>選ばれています</h2></div>
             <div class="proof-items">
-                <div class="proof-item"><div class="proof-number">1,400+</div><div class="proof-label">累計生徒数</div></div>
+                <div class="proof-item"><div class="proof-number">1,500+</div><div class="proof-label">累計生徒数</div></div>
                 <div class="proof-item"><div class="proof-number">92.5%</div><div class="proof-label">継続率</div></div>
                 <div class="proof-item"><div class="proof-number">6年</div><div class="proof-label">運営実績</div></div>
                 <div class="proof-item"><div class="proof-number">4〜15歳</div><div class="proof-label">対象（4歳〜中学生）</div></div>
@@ -670,6 +755,21 @@
     </section>
 
     <!-- ===== 保護者の声 ===== -->
+    
+    <!-- ===== 1月4日までの流れ（2026-12 追加） ===== -->
+    <section class="lpx-flow" data-lpx>
+        <div class="container">
+            <div class="section-label"><span class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"/></svg>1月4日（月）新しいクール開講</span><h2>今から準備して、<br>1月4日から始めましょう</h2><p>12月の無料説明会に参加された方は、1月の授業がまるごと無料です</p></div>
+            <div class="lpx-count"><span class="lpx-count-in">新しいクールまで あと<b><span data-lpx-days>--</span><small>日</small></b></span></div>
+            <div class="lpx-road"><div class="lpx-st" style="--i:0;--c:var(--green-500)"><div class="lpx-st-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z"/></svg><em>1</em></div><h3>LINE に登録</h3><p>説明会の日程・時間割・料金表が届きます</p></div><div class="lpx-st" style="--i:1;--c:var(--coral)"><div class="lpx-st-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="13" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg><em>2</em></div><h3>12月の無料説明会に参加</h3><p>オンラインで、ご自宅から参加できます</p></div><div class="lpx-st" style="--i:2;--c:var(--coral)"><div class="lpx-st-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><em>3</em></div><h3>説明会の翌日までにお申し込み</h3><p>参加された方だけの特典をご案内します</p></div><div class="lpx-st" style="--i:3;--c:var(--coral-d)"><div class="lpx-st-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><em>4</em></div><h3>1月4日（月）新しいクール開講</h3><p>最初の1週間は無料体験です</p></div><div class="lpx-st goal" style="--i:4;--c:var(--yellow)"><div class="lpx-st-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><em>5</em></div><h3>1月の授業がまるごと無料</h3><p>体験のあとも続ける場合</p></div></div>
+            <p class="lpx-note">2教科（国語・算数）コースのお申し込みが対象です。お申し込みの締め切りや詳しい条件は、説明会でご案内します。<br>国語コースは、これまでどおりいつでもお申し込みいただけます。</p>
+            <div class="cta-block center">
+                <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="btn-cta pulse-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-message"/></svg>無料説明会の日程を受け取る</a>
+                <p class="cta-reassure">LINE登録の方には、入会費$50が無料になるコードもお届けします</p>
+            </div>
+        </div>
+    </section>
+
     <section class="testimonials-section">
         <div class="container">
             <div class="section-label"><span class="eyebrow">保護者の声</span><h2>92.5%の継続率が証明する<br>"子どもが続けたくなる学び"</h2></div>
@@ -721,18 +821,18 @@
     </section>
 
     <!-- ===== 悩み共感 ===== -->
-    <section class="problem-section">
+    <section class="problem-section" data-lpx>
         <div class="container">
             <div class="section-label"><span class="eyebrow">お悩み</span><h2>話せるけれど、<br>どこか「英語っぽい」日本語に。</h2></div>
             <div class="amb-row">
                 <div class="problem-wrap" style="max-width:none;">
                 <div class="lp-text" style="margin:0 0 18px;"><p>毎日、英語で学び、英語で遊ぶ。<br>日本語にふれるのは、家族との会話が中心。</p><p>そうしていると、日本語は話せても、言い回しが英語の順番のままだったり、言葉がすぐに出てこなかったりすることがあります。</p><p>家族はつい、言いたいことを察してしまうもの。<br>だからこそ、ほかの日本語にふれる時間が大切です。</p></div>
-                <ul class="pain-list">
-                    <li>英語の言い方をそのまま日本語にしてしまう</li>
-                    <li>家族以外の人と、日本語で話す機会が少ない</li>
-                    <li>話せても、文章になると読むのに時間がかかる</li>
+                <ul class="pain-list lpx-chat">
+                    <li style="--i:0">英語の言い方をそのまま日本語にしてしまう</li>
+                    <li style="--i:1">家族以外の人と、日本語で話す機会が少ない</li>
+                    <li style="--i:2">話せても、文章になると読むのに時間がかかる</li>
                 </ul>
-                <div class="problem-answer">
+                <div class="problem-answer lpx-ans" style="--n:3">
                     <p>そんな様子があれば、<br><span class="highlight">日本語を母語とする先生の日本語</span>に、<br>毎日ふれる時間をつくってみませんか。</p>
                 </div>
                 </div>
@@ -864,6 +964,11 @@
     <section class="comparison-section">
         <div class="container">
             <div class="section-label"><span class="eyebrow"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-zap"/></svg>徹底比較</span><h2>日本語の塾が合わなかった<br>ご家庭にも選ばれています</h2><p>一目で分かる、6つの違い</p></div>
+            <div class="lpx-cal2" data-lpx>
+                <div class="lpx-cal"><div class="lpx-cal-h"><span>週末の補習校</span><b>4<small>日/月</small></b></div><div class="lpx-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--k:0"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--k:4"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--k:8"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on" style="--k:12"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>週に1回。間があいて忘れやすい</p></div>
+                <div class="lpx-cal sa"><div class="lpx-cal-h"><span>サクセスアカデミー</span><b>20<small>日/月</small></b></div><div class="lpx-grid"><i></i><i class="on" style="--k:0"></i><i class="on" style="--k:1"></i><i class="on" style="--k:2"></i><i class="on" style="--k:3"></i><i class="on" style="--k:4"></i><i></i><i></i><i class="on" style="--k:5"></i><i class="on" style="--k:6"></i><i class="on" style="--k:7"></i><i class="on" style="--k:8"></i><i class="on" style="--k:9"></i><i></i><i></i><i class="on" style="--k:10"></i><i class="on" style="--k:11"></i><i class="on" style="--k:12"></i><i class="on" style="--k:13"></i><i class="on" style="--k:14"></i><i></i><i></i><i class="on" style="--k:15"></i><i class="on" style="--k:16"></i><i class="on" style="--k:17"></i><i class="on" style="--k:18"></i><i class="on" style="--k:19"></i><i></i><i></i><i class="on" style="--k:20"></i><i class="on" style="--k:21"></i><i class="on" style="--k:22"></i><i class="on" style="--k:23"></i><i></i><i></i></div><p>平日毎日。1日25分で習慣になる</p></div>
+            </div>
+
             <div class="comp-table-wrap">
                 <table class="comp-table">
                     <thead><tr><th>比較項目</th><th><span class="th-inner"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-alert"/></svg>日本語塾・家庭教師の課題</span></th><th><span class="th-inner"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check-circle"/></svg>Success Academy</span></th></tr></thead>
@@ -912,7 +1017,7 @@
                     <p><svg class="icon icon-sm check-icon" aria-hidden="true"><use href="#i-check"/></svg>LINEでいつでも質問OK</p>
                 </div>
                 <div class="cta-block center">
-                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="btn-cta pulse-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-doc"/></svg>LINEで時間割と料金を見る</a>
+                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="btn-cta pulse-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-message"/></svg>無料説明会の日程を受け取る</a>
                     <p class="cta-reassure">登録無料・質問だけでもOK・いつでも解除OK</p>
                 </div>
             </div>
@@ -933,7 +1038,7 @@
             <div class="section-label"><span class="eyebrow">料金</span><h2>教科で選べる、3つのプラン</h2><p>国語コースは、いつでも始められます</p></div>
 
             <div class="sjp-linebar">
-                <span class="sjp-lb-main"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-gift"/></svg>LINE登録で 入会費 $50 が無料（11月30日まで）</span>
+                <span class="sjp-lb-main"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-gift"/></svg>LINE登録で 入会費 $50 が無料</span>
                 <span class="sjp-lb-tag">LINE登録者限定</span>
             </div>
 
@@ -957,7 +1062,7 @@
                         <li>偉人クラス・新聞ディベート</li>
                         <li>お申し込みの当日から7日間の無料体験</li>
                     </ul>
-                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="sjp-cta sjp-cta-primary">LINEで時間割と料金を見る</a>
+                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="sjp-cta sjp-cta-primary">無料説明会の日程を受け取る</a>
                 </div>
 
                 <!-- 国語・算数 -->
@@ -979,7 +1084,7 @@
                         <li>偉人クラス・新聞ディベート</li>
                         <li>中学生クラスまで対応</li>
                     </ul>
-                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="sjp-cta sjp-cta-muted">LINEで時間割と料金を見る</a>
+                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="sjp-cta sjp-cta-muted">無料説明会の日程を受け取る</a>
                 </div>
 
                 <!-- 算数 -->
@@ -1000,7 +1105,7 @@
                         <li>算数のすべてのクラス</li>
                         <li>中学生クラスまで対応</li>
                     </ul>
-                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="sjp-cta sjp-cta-muted">LINEで時間割と料金を見る</a>
+                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="sjp-cta sjp-cta-muted">無料説明会の日程を受け取る</a>
                 </div>
 
             </div>
@@ -1008,7 +1113,7 @@
             <p class="sjp-common">
                 全プラン共通：1レッスン25分 ・ 平日毎日 ・ 1日複数クラス受講OK ・ 全学年アクセス可能 ・ いつでも解約OK<br>
                 <strong>7日間 無料体験つき</strong>（国語プランは2回、算数プランは3回のレッスンが対象です）<br>国語プランは、いつでもお申し込みいただけます。算数・国語算数プランは、各クールの開始（1月・4月・7月・10月）からのご受講です。<br>対象教科の複数レベルを、追加料金なしで受講できます。学年が上がることによる追加料金もありません。<br>
-                <span class="sjp-fine">※ LINEでお送りする専用クーポンコードを、11月30日（月）までのお申し込み時に入力すると、入会費 $50（約7,500円相当）が無料になります。円換算は1USD＝150円の場合の目安です。月額料金は米ドル建てで、円での請求額は決済時の為替レート等により変わります。<br>※ 無料体験にはクレジットカード登録が必要です。無料期間終了後は有料プランへ移行します。継続しない場合は、無料期間内にキャンセルしてください。</span>
+                <span class="sjp-fine">※ LINEでお送りする専用クーポンコードを、お申し込み時に入力すると、入会費 $50（約7,500円相当）が無料になります。12月の無料説明会に参加された方は、2教科コースの1月の授業がまるごと無料です（詳しい条件は説明会でご案内します）。円換算は1USD＝150円の場合の目安です。月額料金は米ドル建てで、円での請求額は決済時の為替レート等により変わります。<br>※ 無料体験にはクレジットカード登録が必要です。無料期間終了後は有料プランへ移行します。継続しない場合は、無料期間内にキャンセルしてください。</span>
             </p>
 
             <!-- 個別レッスン -->
@@ -1039,8 +1144,8 @@
 
             <div class="pricing-cta-wrap">
                 <div class="cta-block center">
-                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="btn-cta pulse-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-doc"/></svg>LINEで時間割と料金を見る</a>
-                    <p class="cta-reassure">料金表・時間割・無料説明会の日程をLINEでお送りします<span class="cr-line">入会費が無料になる専用コードもLINEでお届け（11/30まで）</span></p>
+                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="btn-cta pulse-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-message"/></svg>無料説明会の日程を受け取る</a>
+                    <p class="cta-reassure">無料説明会の日程・時間割・料金表をLINEでお送りします<span class="cr-line">LINE登録の方には、入会費$50が無料になるコードもお届けします</span></p>
                 </div>
             </div>
         </div>
@@ -1056,14 +1161,14 @@
                     <h3>LINE登録すると、<br>こんなことができます</h3>
                 </div>
                 <div class="line-benefits-grid">
-                    <div class="line-benefit-item"><svg class="icon icon-md" aria-hidden="true"><use href="#i-gift"/></svg><span>入会費$50が無料になる専用クーポンコード（11月30日まで）</span></div>
+                    <div class="line-benefit-item"><svg class="icon icon-md" aria-hidden="true"><use href="#i-gift"/></svg><span>入会費$50が無料になる専用クーポンコード</span></div>
                     <div class="line-benefit-item"><svg class="icon icon-md" aria-hidden="true"><use href="#i-list"/></svg><span>料金表の確認</span></div>
                     <div class="line-benefit-item"><svg class="icon icon-md" aria-hidden="true"><use href="#i-calendar"/></svg><span>時間割の確認</span></div>
                     <div class="line-benefit-item"><svg class="icon icon-md" aria-hidden="true"><use href="#i-graduation"/></svg><span>無料説明会の日程をご案内</span></div>
                     <div class="line-benefit-item"><svg class="icon icon-md" aria-hidden="true"><use href="#i-target"/></svg><span>お子様に合うクラスがわかる</span></div>
                     <div class="line-benefit-item"><svg class="icon icon-md" aria-hidden="true"><use href="#i-user"/></svg><span>個別相談ができる</span></div>
                 </div>
-                <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="btn-cta pulse-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-doc"/></svg>LINEで時間割と料金を見る</a>
+                <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="btn-cta pulse-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-message"/></svg>無料説明会の日程を受け取る</a>
                 <p class="line-benefits-note">登録無料・質問だけでもOK・いつでも解除OK</p>
             </div>
         </div>
@@ -1120,7 +1225,7 @@
                 </details>
                 <details class="faq-item">
                     <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">なぜ料金はドル建てなのですか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-                    <div class="faq-answer">Success Academyは、アメリカの会社が運営し、世界34カ国のご家庭が受講しているオンライン教室です。どの国からでも同じ料金でご受講いただけるよう、料金を米ドルで統一しています。日本からはクレジットカードでお支払いいただけます。円での請求額は決済時の為替レートによって変わり、カード会社によっては海外事務手数料がかかる場合があります。</div>
+                    <div class="faq-answer">Success Academyは、アメリカの会社が運営し、世界35カ国のご家庭が受講しているオンライン教室です。どの国からでも同じ料金でご受講いただけるよう、料金を米ドルで統一しています。日本からはクレジットカードでお支払いいただけます。円での請求額は決済時の為替レートによって変わり、カード会社によっては海外事務手数料がかかる場合があります。</div>
                 </details>
                 <details class="faq-item">
                     <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">宿題はありますか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
@@ -1135,12 +1240,16 @@
                     <div class="faq-answer">国語プランは、いつでもお申し込みいただけます。お申し込みの当日から7日間の無料体験が始まります。<br>算数・国語算数プランは、各クールの開始（1月・4月・7月・10月）からのご受講で、次回は1月4日（月）開講です。<br>開講曜日の関係で、国語プランは2回、算数プランは3回、国語・算数プランは5回のレッスンが体験の対象となります。</div>
                 </details>
                 <details class="faq-item">
+                    <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">「1月まるごと無料」とは何ですか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+                    <div class="faq-answer">12月の無料説明会に参加された方が対象の特典です。1月4日（月）から始まる新しいクールに、2教科（国語・算数）コースでお申し込みいただくと、最初の1週間は無料体験、そのあとも続ける場合は<strong>1月の授業料がまるごと無料</strong>になります。お申し込みの締め切りや詳しい条件は、説明会でご案内します。説明会の日程はLINEでお送りします。</div>
+                </details>
+                <details class="faq-item">
                     <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">入会費はかかりますか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-                    <div class="faq-answer">初回のみ<strong>入会費$50</strong>をいただいていますが、LINEにご登録いただくと、入会費が無料になる専用クーポンコードをお送りします（11月30日までのお申し込みが対象です）。月額以外の教材費・施設費などはかかりません。ご兄弟の割引については、LINEで個別にご案内します。</div>
+                    <div class="faq-answer">初回のみ<strong>入会費$50</strong>をいただいていますが、LINEにご登録いただくと、入会費が無料になる専用クーポンコードをお送りします。月額以外の教材費・施設費などはかかりません。ご兄弟の割引については、LINEで個別にご案内します。</div>
                 </details>
                 <details class="faq-item">
                     <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">LINE登録の特典はありますか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
-                    <div class="faq-answer">はい。LINEにご登録いただくと、<strong>入会費$50が無料</strong>になる専用クーポンコードをお送りします。<strong>11月30日（月）まで</strong>のお申し込みの際に、コードを入力してください。月額は通常価格（国語$120／算数$140／国語・算数$200）です。</div>
+                    <div class="faq-answer">はい。LINEにご登録いただくと、<strong>入会費$50が無料</strong>になる専用クーポンコードをお送りします。お申し込みの際に、コードを入力してください。月額は通常価格（国語$120／算数$140／国語・算数$200）です。</div>
                 </details>
                 <details class="faq-item">
                     <summary><span class="faq-q-mark">Q</span><span class="faq-q-text">以前より料金が変わりましたか？</span><svg class="icon icon-md faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
@@ -1167,14 +1276,14 @@
     <section class="final-cta">
         <div class="final-cta-inner">
             <div class="final-cta-card">
-                <div class="fc-pill"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"/></svg>入会費無料キャンペーン・11月30日まで</div>
+                <div class="fc-pill"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-calendar"/></svg>1月4日（月）新しいクール開講</div>
                 <h3>英語で学ぶ毎日の中に、<br>自然な日本語にふれる25分を。</h3>
                 <p class="fc-lead">日本語を母語とする先生の日本語を聞き、声に出して読み、日本語で答える。<br>英語で学ぶ毎日を大切にしながら、自然な日本語を少しずつ自分のものにしていけます。<br>まずは、お子様に合う授業があるかをご覧ください。</p>
                 <div class="price-flash" style="justify-content:center;">
-                    <span class="pf-old">入会費 $50</span>
+                    <span class="pf-old">1月の授業料 $200</span>
                     <span class="pf-arrow">→</span>
                     <span class="pf-new">無料</span>
-                    <span class="pf-tag">LINE登録者限定</span>
+                    <span class="pf-tag">説明会参加者限定</span>
                 </div>
                 <div class="fc-facts">
                     <span class="fc-fact">日本語ネイティブの先生</span>
@@ -1186,7 +1295,7 @@
                     <span class="fc-fact">送迎・宿題なし</span>
                 </div>
                 <div class="cta-block center">
-                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="btn-cta pulse-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-doc"/></svg>LINEで時間割と料金を見る</a>
+                    <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" class="btn-cta pulse-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-message"/></svg>無料説明会の日程を受け取る</a>
                     <p class="cta-reassure">登録無料・質問だけでもOK・いつでも解除OK</p>
                 </div>
                 <div class="email-divider">
@@ -1216,9 +1325,9 @@
 
     <div class="fixed-cta">
         <a href="https://liff.line.me/2012450140-GNKJ4K1I/landing?follow=%40359fnsdb&amp;lp=HjsRKu&amp;liff_id=2012450140-GNKJ4K1I" onclick="event.preventDefault(); trackLineClick(); var url=this.href; setTimeout(function(){window.open(url,'_blank');},300); return false;" target="_blank" style="text-decoration:none;width:100%;max-width:420px;">
-            <button class="fixed-cta-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-doc"/></svg>LINEで時間割と料金を見る</button>
+            <button class="fixed-cta-btn"><svg class="icon icon-md" aria-hidden="true"><use href="#i-message"/></svg>無料説明会の日程を受け取る</button>
         </a>
-        <div class="fixed-cta-note"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-message"/></svg>LINE登録で入会費$50が無料・11月30日まで</div>
+        <div class="fixed-cta-note"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-gift"/></svg>12月の説明会参加で、1月の授業がまるごと無料</div>
     </div>
 
     <script>
@@ -1282,5 +1391,29 @@
         f.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(); } });
     })();
     </script>
+
+<script id="lpx-script">
+(function(){
+  // 画面に入ったら1回だけアニメーション
+  var els=document.querySelectorAll('[data-lpx]');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('lpx-play')});}
+  else{var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('lpx-play');io.unobserve(en.target);}})},{threshold:.18});els.forEach(function(e){io.observe(e)});}
+  // 1月4日まであと何日（米国東部時間の日付で数える）
+  var c=document.querySelectorAll('[data-lpx-days]');
+  if(c.length){
+    try{
+      var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+      var g=function(t){return +p.filter(function(x){return x.type===t})[0].value};
+      var today=Date.UTC(g('year'),g('month')-1,g('day'));
+      var d=Math.round((Date.UTC(2027,0,4)-today)/864e5);
+      c.forEach(function(el){
+        var box=el.closest('.lpx-count');
+        if(d<=0){ if(box) box.style.display='none'; return; }
+        el.textContent=d;
+      });
+    }catch(e){c.forEach(function(el){var b=el.closest('.lpx-count'); if(b) b.style.display='none';});}
+  }
+})();
+</script>
 </body>
 </html>
